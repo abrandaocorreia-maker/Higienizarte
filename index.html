@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Higienizarte: jardinagem, poda e conservação de áreas externas em Mesquita, Nilópolis, Nova Iguaçu, Belford Roxo e São João de Meriti. Solicite seu orçamento pelo WhatsApp.">
+  <meta name="description" content="higienizarte: jardinagem, poda, limpeza de áreas externas e higienização de estofados e carros em Mesquita, Nilópolis e Nova Iguaçu. Solicite seu orçamento pelo WhatsApp.">
   <meta name="theme-color" content="#245b3a">
   <title>Higienizarte | Jardinagem, Poda e Conservação</title>
   <link rel="stylesheet" href="style.css">
@@ -17,10 +17,20 @@
     .brand-logo { width:54px; height:54px; object-fit:contain; display:block; background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
     .brand-copy { display:flex; flex-direction:column; line-height:1.1; }
     .brand-name { font-family:'Montserrat',sans-serif; font-size:1.35rem; font-weight:800; color:#0964D8; letter-spacing:0; }
-    .brand-tagline { display:block; margin-top:5px; font-family:'Playfair Display',serif; font-size:.95rem; font-style:italic; font-weight:500; color:#0964D8; }
+    .brand-tagline { display:block; margin-top:5px; font-family:'Playfair Display',serif; font-size:.95rem; font-style:italic; font-weight:500; color:#0964D8 !important; }
     .brand-footer .brand-logo { width:46px; height:46px; }
     .brand-footer .brand-name { font-size:1.15rem; }
     .brand-footer .brand-tagline { font-size:.85rem; }
+
+    /* Cores individuais para identificar cada serviço */
+    .service-card { border-top: 4px solid var(--service-color) !important; }
+    .service-card .service-icon { color: var(--service-color) !important; }
+    .service-card h3 { color: var(--service-color) !important; }
+    .service-pruning { --service-color: #477A50; }
+    .service-gardening { --service-color: #245b3a; }
+    .service-external { --service-color: #1596A6; }
+    .service-terrain { --service-color: #B7791F; }
+    .service-upholstery { --service-color: #0964D8; }
   </style>
 
 </head>
@@ -55,7 +65,7 @@
             <a class="button button-primary" href="#" data-whatsapp>Solicitar orçamento pelo WhatsApp</a>
             <a class="button button-light" href="#servicos">Conhecer serviços</a>
           </div>
-          <p class="service-area">Atendemos Mesquita, Nilópolis, Nova Iguaçu, Belford Roxo e São João de Meriti.</p>
+          <p class="service-area">Atendemos Mesquita, Nilópolis e Nova Iguaçu.</p>
         </div>
         <div class="hero-visual" role="img" aria-label="Área verde bem cuidada">
           <div class="hero-note"><span>🌿</span><div><strong>Cuidado em cada detalhe</strong><small>Seu ambiente renovado</small></div></div>
@@ -71,10 +81,11 @@
           <p>Serviços para manter jardins, terrenos e áreas externas limpos, organizados e bem cuidados.</p>
         </div>
         <div class="service-grid">
-          <article class="service-card"><div class="service-icon">🌳</div><h3>Poda de árvores e arbustos</h3><p>Podas e cuidados para manter a vegetação organizada e adequada ao espaço.</p></article>
-          <article class="service-card"><div class="service-icon">🌱</div><h3>Jardinagem</h3><p>Manutenção e renovação de jardins, canteiros e áreas verdes.</p></article>
-          <article class="service-card"><div class="service-icon">🧹</div><h3>Limpeza de áreas externas</h3><p>Limpeza de calçadas, quintais e espaços externos, com atenção ao acabamento.</p></article>
-          <article class="service-card"><div class="service-icon">🍃</div><h3>Limpeza de terrenos</h3><p>Organização e limpeza de áreas com vegetação e acúmulo de resíduos verdes.</p></article>
+          <article class="service-card service-pruning"><div class="service-icon">🌳</div><h3>Poda de árvores e arbustos</h3><p>Podas e cuidados para manter a vegetação organizada e adequada ao espaço.</p></article>
+          <article class="service-card service-gardening"><div class="service-icon">🌱</div><h3>Jardinagem</h3><p>Manutenção e renovação de jardins, canteiros e áreas verdes.</p></article>
+          <article class="service-card service-external"><div class="service-icon">🧹</div><h3>Limpeza de áreas externas</h3><p>Limpeza de calçadas, quintais e espaços externos, com atenção ao acabamento.</p></article>
+          <article class="service-card service-terrain"><div class="service-icon">🍃</div><h3>Limpeza de terrenos</h3><p>Organização e limpeza de áreas com vegetação e acúmulo de resíduos verdes.</p></article>
+          <article class="service-card service-upholstery"><div class="service-icon">🛋️</div><h3>Higienização de estofados e carros</h3><p>Limpeza e higienização para renovar estofados e cuidar do interior do seu veículo.</p></article>
         </div>
         <div class="center-action"><a class="text-link" href="#" data-whatsapp>Consulte todos os serviços pelo WhatsApp →</a></div>
       </div>
@@ -129,7 +140,7 @@
           <small class="brand-tagline">mais do que limpeza</small>
         </span>
       </a>
-      <p>Atendimento em Mesquita, Nilópolis, Nova Iguaçu, Belford Roxo e São João de Meriti – RJ.</p>
+      <p>Atendimento em Mesquita, Nilópolis e Nova Iguaçu – RJ.</p>
       <small>© <span id="year"></span> Higienizarte. Todos os direitos reservados.</small>
     </div>
   </footer>
