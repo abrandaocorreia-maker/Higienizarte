@@ -1,5 +1,5 @@
 HIGIENIZARTE - SITE INSTITUCIONAL
-
+ Site oficial da Higienizarte
 Arquivos:
 - index.html: conteúdo e estrutura da página
 - style.css: aparência e adaptação para celular
