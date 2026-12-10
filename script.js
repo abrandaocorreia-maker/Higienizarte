@@ -4,7 +4,7 @@ const WHATSAPP_MESSAGE = "Olá! Conheci a Higienizarte pelo site e gostaria de s
 const WHATSAPP_STORE_MESSAGE = "Olá! Gostaria de conhecer os produtos da Loja Higienizarte.";
 
 // Cole aqui a URL do seu Web App do Google Apps Script quando publicar (deixe "" enquanto usar os artigos iniciais)
-const APPS_SCRIPT_URL = "";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz82BZYRulwQsAq83KRfRD0nzmflC-kf4Akh42-LWt1Zu3tIZ622nAOUs6kBWeoTVkFqw/exec";
 
 function buildWhatsappUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
