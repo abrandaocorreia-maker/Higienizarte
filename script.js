@@ -3,8 +3,8 @@ const WHATSAPP_NUMBER = "5521975833386";
 const WHATSAPP_MESSAGE = "Olá! Conheci a Higienizarte pelo site e gostaria de solicitar um orçamento.";
 const WHATSAPP_STORE_MESSAGE = "Olá! Gostaria de conhecer os produtos da Loja Higienizarte.";
 
-// Cole aqui a URL do seu Web App do Google Apps Script quando publicar (deixe "" enquanto usar os artigos iniciais)
-const APPS_SCRIPT_URL = "";
+// Cole aqui a URL do seu Web App do Google Apps Script quando publicar
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz82BZYRulwQsAq83KRfRD0nzmflC-kf4Akh42-LWt1Zu3tIZ622nAOUs6kBWeoTVkFqw/exec";
 
 function buildWhatsappUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -36,7 +36,18 @@ if (menuToggle && mainNav) {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// Artigos iniciais (o artigo sobre conservação de sofás fica em destaque na Home)
+// Formata qualquer data (inclusive ISO do Google Sheets) para DD/MM/AAAA
+function formatArticleDate(value) {
+  if (!value) return "";
+  const str = String(value).trim();
+  if (/^\d{2}\/\d{2}\/\d{4}$/.test(str)) return str;
+  const parsed = new Date(str);
+  if (!Number.isNaN(parsed.getTime())) {
+    return parsed.toLocaleDateString("pt-BR", { timeZone: "UTC" });
+  }
+  return str;
+}
+
 const DEFAULT_ARTICLES = [
   {
     id: "conservar-sofa",
@@ -70,45 +81,17 @@ const DEFAULT_ARTICLES = [
       "Manter o sofá limpo não precisa ser uma tarefa complicada. Pequenos cuidados, realizados regularmente, fazem diferença na conservação do tecido e ajudam a prolongar a sensação de limpeza e conforto. E lembre-se: cada estofado possui suas particularidades. Na dúvida, evite improvisar com produtos ou técnicas desconhecidas. A Higienizarte acredita que cuidar vai além de limpar. É também orientar, conservar e ajudar você a aproveitar melhor seus ambientes.",
       "Precisa de uma higienização profissional para seu sofá? Entre em contato com a Higienizarte e solicite um orçamento! Higienizarte — Mais do que limpeza."
     ].join("\n\n")
-  },
-  {
-    id: "odores-carro",
-    title: "Como evitar odores desagradáveis no carro",
-    category: "Automotiva",
-    date: "04/12/2026",
-    featured: "sim",
-    image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85",
-    summary: "Dicas práticas para manter bancos, carpetes e ar-condicionado livres de umidade e mau cheiro.",
-    body: [
-      "O cheiro desagradável dentro do veículo geralmente vem de umidade nos tapetes, resíduos orgânicos nos bancos ou falta de higienização interna.",
-      "Evite deixar panos úmidos ou lixo acumulado no carro, faça a aspiração regular dos carpetes e realize a higienização profunda dos bancos para eliminar fungos e bactérias na raiz."
-    ].join("\n\n")
-  },
-  {
-    id: "podas-leves",
-    title: "Quando e como fazer podas leves no jardim",
-    category: "Jardinagem",
-    date: "28/11/2026",
-    featured: "sim",
-    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=85",
-    summary: "Entenda o momento certo para podar arbustos e manter suas plantas saudáveis e bem formadas.",
-    body: [
-      "A poda de manutenção remove galhos secos, melhora a entrada de luz e estimula o crescimento saudável das plantas.",
-      "Utilize sempre ferramentas limpas e bem afiadas para não machucar os ramos e respeite o formato natural de cada espécie."
-    ].join("\n\n")
   }
 ];
 
 let articles = [...DEFAULT_ARTICLES];
 
-// Gera o link direto compartilhável de um artigo
 function getArticleShareUrl(id) {
   const url = new URL(window.location.origin + window.location.pathname);
   url.searchParams.set("artigo", id);
   return url.toString();
 }
 
-// Copia texto para a área de transferência
 async function copyTextToClipboard(text, btnElement) {
   try {
     await navigator.clipboard.writeText(text);
@@ -124,7 +107,6 @@ async function copyTextToClipboard(text, btnElement) {
   }
 }
 
-// Carrega artigos da planilha via Google Apps Script (se configurado)
 async function loadArticles() {
   if (!APPS_SCRIPT_URL) {
     renderTips();
@@ -144,7 +126,6 @@ async function loadArticles() {
   checkUrlArticleOnLoad();
 }
 
-// Se o link acessado tiver ?artigo=ID, abre esse artigo automaticamente
 function checkUrlArticleOnLoad() {
   const articleParam = new URLSearchParams(window.location.search).get("artigo");
   if (articleParam) {
@@ -152,7 +133,6 @@ function checkUrlArticleOnLoad() {
   }
 }
 
-// Renderiza apenas os resumos leves na página inicial
 function renderTips() {
   const tipsGrid = document.getElementById("tipsGrid");
   if (!tipsGrid) return;
@@ -161,6 +141,7 @@ function renderTips() {
   tipsGrid.innerHTML = homeArticles
     .map((article, index) => {
       const isHighlight = article.id === "conservar-sofa" || index === 0;
+      const dateStr = formatArticleDate(article.date);
       return `
         <article class="tip-card ${isHighlight ? "is-featured" : ""}">
           <div class="tip-card-img">
@@ -171,7 +152,7 @@ function renderTips() {
             <h3>${escapeHtml(article.title)}</h3>
             <p>${escapeHtml(article.summary)}</p>
             <div class="tip-card-footer">
-              <span class="tip-date">📅 ${escapeHtml(article.date || "")}</span>
+              <span class="tip-date">📅 ${escapeHtml(dateStr)}</span>
               <button type="button" class="tip-read-btn" data-read-id="${escapeHtml(article.id)}">Ler artigo →</button>
             </div>
           </div>
@@ -187,15 +168,15 @@ function renderTips() {
   renderEditorList();
 }
 
-// Abre modal com o artigo completo e atualiza a URL para compartilhamento
 function openArticleModal(id) {
   const article = articles.find((item) => String(item.id) === String(id));
   if (!article) return;
 
   const modal = document.getElementById("articleModal");
+  const dateStr = formatArticleDate(article.date);
   document.getElementById("modalArticleImage").src = article.image;
   document.getElementById("modalArticleImage").alt = article.title;
-  document.getElementById("modalArticleMeta").textContent = `${article.category || "Dicas"} • ${article.date || ""}`;
+  document.getElementById("modalArticleMeta").textContent = `${article.category || "Dicas"}${dateStr ? " • " + dateStr : ""}`;
   document.getElementById("modalArticleTitle").textContent = article.title;
 
   const copyBtn = document.getElementById("copyArticleLinkBtn");
@@ -222,11 +203,9 @@ function openArticleModal(id) {
   const box = modal.querySelector(".modal-box");
   if (box) box.scrollTop = 0;
 
-  const shareUrl = getArticleShareUrl(article.id);
-  window.history.replaceState({ articleId: article.id }, "", shareUrl);
+  window.history.replaceState({ articleId: article.id }, "", getArticleShareUrl(article.id));
 }
 
-// Limpa o parâmetro ?artigo da URL ao fechar o modal
 function clearArticleUrlParam() {
   const url = new URL(window.location.href);
   if (url.searchParams.has("artigo")) {
@@ -250,7 +229,6 @@ if (closeArticleBtn && articleModalEl) {
   });
 }
 
-// Modais auxiliares
 function setupModal(openBtnId, modalId, closeBtnId, onOpen) {
   const openBtn = document.getElementById(openBtnId);
   const modal = document.getElementById(modalId);
@@ -288,7 +266,7 @@ setupModal("openAllTipsBtn", "allTipsModal", "closeAllTipsModal", () => {
           <h3>${escapeHtml(article.title)}</h3>
           <p>${escapeHtml(article.summary)}</p>
           <div class="tip-card-footer">
-            <span class="tip-date">📅 ${escapeHtml(article.date || "")}</span>
+            <span class="tip-date">📅 ${escapeHtml(formatArticleDate(article.date))}</span>
             <button type="button" class="tip-read-btn" data-modal-read="${escapeHtml(article.id)}">Ler artigo →</button>
           </div>
         </div>
@@ -305,9 +283,7 @@ setupModal("openAllTipsBtn", "allTipsModal", "closeAllTipsModal", () => {
   });
 });
 
-// ==========================================================
-// EDITOR OCULTO (INVISÍVEL PARA VISITANTES; ATIVA COM ?editor=1)
-// ==========================================================
+// Editor oculto (só aparece com ?editor=1)
 const params = new URLSearchParams(window.location.search);
 const editorPanel = document.getElementById("editorPanel");
 
@@ -388,7 +364,7 @@ function renderEditorList() {
       <div class="editor-article-row">
         <div>
           <strong>${escapeHtml(a.title)}</strong>
-          <small> (${escapeHtml(a.category || "")} • ${escapeHtml(a.date || "")})</small>
+          <small> (${escapeHtml(a.category || "")} • ${escapeHtml(formatArticleDate(a.date))})</small>
         </div>
         <div>
           <button type="button" class="tip-read-btn" data-copy-id="${escapeHtml(a.id)}">🔗 Link</button>
