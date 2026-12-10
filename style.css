@@ -767,3 +767,26 @@ h1, h2, h3, p { margin-top: 0; }
   .info-strip-grid { grid-template-columns: 1fr; }
   .collage-grid { height: 220px; }
 }
+.modal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.copy-link-btn {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: var(--soft);
+  color: var(--green-dark);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.copy-link-btn:hover {
+  background: var(--green-light);
+  border-color: var(--green);
+}
