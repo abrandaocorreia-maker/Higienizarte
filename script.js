@@ -195,7 +195,7 @@ function renderGallery() {
         <figure class="gallery-item">
           ${
             hasImage
-              ? `<div class="gallery-photo-slot"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;"></div>`
+              ? `<div class="gallery-photo-slot"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title || "Trabalho realizado")}"></div>`
               : `<div class="gallery-photo-slot"><span>🌿</span><strong>${escapeHtml(item.category || "Serviço")}</strong><small>${escapeHtml(item.title || "")}</small></div>`
           }
           <figcaption>
@@ -207,6 +207,7 @@ function renderGallery() {
     })
     .join("");
 }
+
 
 function renderStore() {
   const storeGrid = document.getElementById("storeGrid");
