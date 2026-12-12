@@ -920,55 +920,30 @@ h1, h2, h3, p { margin-top: 0; }
   }
 }
 
-/* =========================================
-   AJUSTE DEFINITIVO - TÍTULO NOSSOS SERVIÇOS
-   ========================================= */
 
-/* Caso o título utilize section-divider-title */
-#servicos .section-divider-title,
-.section-divider-title {
+/* NOSSOS SERVIÇOS - PADRONIZAÇÃO COM DICAS E CONTEÚDOS */
+
+#servicos .section-divider-title {
   display: block !important;
   width: 100%;
   margin: 0 0 22px 0 !important;
-  padding: 0 !important;
+  padding: 0;
   text-align: left !important;
 }
 
-/* Remove as linhas decorativas */
-#servicos .section-divider-title span,
-.section-divider-title span {
+#servicos .section-divider-title span {
   display: none !important;
 }
 
-/* Padroniza o título */
-#servicos .section-divider-title h2,
-.section-divider-title h2 {
-  display: block !important;
-  width: 100% !important;
+#servicos .section-divider-title h2 {
+  display: block;
+  width: 100%;
   margin: 0 !important;
-  padding: 0 !important;
-  text-align: left !important;
+  padding: 0;
+  color: var(--green-dark);
   font-family: 'DM Sans', Arial, sans-serif;
-  font-size: 12px !important;
-  font-weight: 800 !important;
-  line-height: 1.3 !important;
-  color: var(--green-dark) !important;
-}
-
-/* Caso o HTML utilize section-heading */
-#servicos .section-heading {
-  display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 0 22px 0 !important;
-  padding: 0 !important;
+  font-size: 24px !important;
+  font-weight: 800;
+  line-height: 1.3;
   text-align: left !important;
-}
-
-#servicos .section-heading h2 {
-  margin: 0 !important;
-  text-align: left !important;
-  font-size: 12px !important;
-  font-weight: 800 !important;
-  color: var(--green-dark) !important;
 }
