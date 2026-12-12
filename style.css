@@ -791,8 +791,11 @@ h1, h2, h3, p { margin-top: 0; }
   border-color: var(--green);
 }
 
-/* Trabalhos Realizados: faixa única com rolagem lateral e fotos padronizadas */
-#galleryGrid {
+/* Faixa única com rolagem lateral e fotos padronizadas: Trabalhos Realizados, Loja, Serviços e Dicas */
+#galleryGrid,
+#storeGrid,
+#servicos .featured-services-grid,
+#tipsGrid {
   display: flex;
   flex-direction: row;
   align-items: stretch;
@@ -803,16 +806,27 @@ h1, h2, h3, p { margin-top: 0; }
   padding-bottom: 10px;
 }
 
-#galleryGrid .gallery-item {
-  flex: 0 0 47%;
-  max-width: 245px;
+#galleryGrid .gallery-item,
+#storeGrid > *,
+#servicos .featured-services-grid > *,
+#tipsGrid > * {
+  flex: 0 0 78%;
+  max-width: 270px;
   display: flex;
   flex-direction: column;
   scroll-snap-align: start;
   box-sizing: border-box;
 }
 
-#galleryGrid .gallery-photo-slot {
+#galleryGrid .gallery-item {
+  flex: 0 0 47%;
+  max-width: 245px;
+}
+
+#galleryGrid .gallery-photo-slot,
+#storeGrid .tip-card-img,
+#servicos .featured-service-img,
+#tipsGrid .tip-card-img {
   width: 100%;
   height: 165px;
   overflow: hidden;
@@ -820,7 +834,10 @@ h1, h2, h3, p { margin-top: 0; }
   flex-shrink: 0;
 }
 
-#galleryGrid .gallery-photo-slot img {
+#galleryGrid .gallery-photo-slot img,
+#storeGrid .tip-card-img img,
+#servicos .featured-service-img img,
+#tipsGrid .tip-card-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -841,8 +858,17 @@ h1, h2, h3, p { margin-top: 0; }
     max-width: 260px;
   }
 
-  #galleryGrid .gallery-photo-slot {
+  #storeGrid > *,
+  #servicos .featured-services-grid > *,
+  #tipsGrid > * {
+    flex: 0 0 280px;
+    max-width: 280px;
+  }
+
+  #galleryGrid .gallery-photo-slot,
+  #storeGrid .tip-card-img,
+  #servicos .featured-service-img,
+  #tipsGrid .tip-card-img {
     height: 180px;
   }
 }
-
