@@ -818,11 +818,6 @@ h1, h2, h3, p { margin-top: 0; }
   box-sizing: border-box;
 }
 
-#galleryGrid .gallery-item {
-  flex: 0 0 47%;
-  max-width: 245px;
-}
-
 #galleryGrid .gallery-photo-slot,
 #storeGrid .tip-card-img,
 #servicos .featured-service-img,
@@ -853,11 +848,7 @@ h1, h2, h3, p { margin-top: 0; }
 }
 
 @media (min-width: 768px) {
-  #galleryGrid .gallery-item {
-    flex: 0 0 260px;
-    max-width: 260px;
-  }
-
+  #galleryGrid .gallery-item,
   #storeGrid > *,
   #servicos .featured-services-grid > *,
   #tipsGrid > * {
