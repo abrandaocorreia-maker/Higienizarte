@@ -130,17 +130,18 @@
  </div>
  </section>
 
- <section class="section section-soft" id="dicas">
- <div class="container tips-store-layout">
- <aside class="store-column" id="loja">
+ <section class="section section-soft" id="loja">
+ <div class="container">
  <div class="block-header">
  <div class="block-title">
  <span class="block-icon">🛒</span>
  <h2>Loja Higienizarte</h2>
  </div>
- <a class="text-link" href="#" data-whatsapp-store>Explorar a loja →</a>
+ <a class="text-link" href="#" data-whatsapp-store>Tirar dúvidas no WhatsApp →</a>
  </div>
+ <p style="margin-bottom: 18px;">Produtos selecionados e recomendados pela Higienizarte com compra segura pelo Mercado Livre.</p>
 
+ <div class="tips-grid" id="storeGrid">
  <div class="store-card">
  <p>Produtos selecionados para cuidar da sua casa, jardim e veículo no dia a dia.</p>
  <a class="button button-green" href="#" data-whatsapp-store>Confira as ofertas →</a>
@@ -148,7 +149,7 @@
  <img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?auto=format&fit=crop&w=700&q=80" alt="Produtos de limpeza e conservação">
  </div>
  </div>
- </aside>
+ </div>
  </div>
  </section>
 
@@ -165,7 +166,7 @@
  <div class="gallery-photo-slot" data-slot="jardinagem">
  <span>🌿</span>
  <strong>Jardinagem e Podas</strong>
- <small>Espaço pronto para foto real (substitua o src pela foto do serviço)</small>
+ <small>Espaço pronto para foto real (cadastre pelo editor)</small>
  </div>
  <figcaption>
  <strong>Manutenção de Jardim</strong>
@@ -177,7 +178,7 @@
  <div class="gallery-photo-slot" data-slot="estofados">
  <span>🛋️</span>
  <strong>Higienização de Estofados</strong>
- <small>Espaço pronto para foto real (substitua o src pela foto do serviço)</small>
+ <small>Espaço pronto para foto real (cadastre pelo editor)</small>
  </div>
  <figcaption>
  <strong>Limpeza Profunda de Sofá</strong>
@@ -189,7 +190,7 @@
  <div class="gallery-photo-slot" data-slot="automotiva">
  <span>🚗</span>
  <strong>Higienização Automotiva</strong>
- <small>Espaço pronto para foto real (substitua o src pela foto do serviço)</small>
+ <small>Espaço pronto para foto real (cadastre pelo editor)</small>
  </div>
  <figcaption>
  <strong>Higienização Interna Completa</strong>
@@ -260,13 +261,10 @@
  <button type="button" class="modal-close" id="closeArticleModal" aria-label="Fechar artigo">✕</button>
  <img class="modal-cover" id="modalArticleImage" src="" alt="">
  <div class="modal-body">
- <span class="modal-meta" id="modalArticleMeta"></span>
- <div class="modal-body">
  <div class="modal-top-bar">
  <span class="modal-meta" id="modalArticleMeta"></span>
  <button type="button" class="copy-link-btn" id="copyArticleLinkBtn">🔗 Copiar link</button>
  </div>
- <h2 id="modalArticleTitle"></h2>
  <h2 id="modalArticleTitle"></h2>
  <div class="modal-content" id="modalArticleContent"></div>
  <div class="modal-footer-cta">
@@ -288,43 +286,40 @@
  </div>
  </div>
 
- <div class="modal-backdrop" id="areasModal" hidden>
- <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="areasModalTitle">
- <button type="button" class="modal-close" id="closeAreasModal" aria-label="Fechar áreas">✕</button>
- <div class="modal-body">
- <span class="eyebrow green-text">COBERTURA</span>
- <h2 id="areasModalTitle">Áreas de Atendimento</h2>
- <p>Atendemos residências, condomínios e empresas nas seguintes cidades:</p>
- <ul class="areas-list">
- <li><strong>Mesquita</strong> – Todos os bairros</li>
- <li><strong>Nilópolis</strong> – Todos os bairros</li>
- <li><strong>Nova Iguaçu</strong> – Centro e bairros próximos</li>
- <li><strong>Outras regiões da Baixada Fluminense</strong> – Consulte disponibilidade pelo WhatsApp</li>
- </ul>
- <a class="button button-green" href="#" data-whatsapp>Consultar meu endereço</a>
- </div>
- </div>
- </div>
-
  <section class="editor-drawer" id="editorPanel" hidden>
  <div class="container editor-box">
  <div class="editor-header">
  <div>
  <span class="eyebrow green-text">ÁREA RESTRITA DO ADMINISTRADOR</span>
- <h2>Editor de Dicas e Artigos</h2>
- <p>Escreva e publique novos artigos sem precisar alterar o código no GitHub.</p>
+ <h2>Painel de Publicações Higienizarte</h2>
+ <p>Gerencie Dicas/Artigos, Trabalhos Realizados e Produtos da Loja sem mexer no código.</p>
  </div>
  <button type="button" class="button button-light" id="closeEditorBtn">Sair do editor</button>
  </div>
 
  <form id="editorForm" class="editor-form">
- <input type="hidden" id="articleId">
+ <input type="hidden" id="itemId">
+ <input type="hidden" id="itemDate">
 
  <div class="editor-row">
+ <label>
+ <span>O que você deseja publicar?</span>
+ <select id="editorType">
+ <option value="article">📝 Dicas e Artigos</option>
+ <option value="gallery">📸 Trabalhos Realizados (Galeria)</option>
+ <option value="store">🛒 Loja (Indicação Mercado Livre)</option>
+ </select>
+ </label>
+
  <label>
  <span>Senha do Editor (validada no Apps Script)</span>
  <input type="password" id="editorPassword" placeholder="Digite sua senha de publicação" required>
  </label>
+ </div>
+
+ <!-- CAMPOS EXCLUSIVOS: ARTIGOS -->
+ <div id="fieldsArticle">
+ <div class="editor-row">
  <label>
  <span>Categoria</span>
  <select id="articleCategory">
@@ -346,34 +341,102 @@
  <div class="editor-row">
  <label>
  <span>Título do Artigo</span>
- <input type="text" id="articleTitle" placeholder="Ex.: Como conservar seu sofá por mais tempo" required>
+ <input type="text" id="articleTitle" placeholder="Ex.: Como conservar seu sofá por mais tempo">
  </label>
  <label>
  <span>URL da Imagem de Capa</span>
- <input type="url" id="articleImage" placeholder="https://..." required>
+ <input type="url" id="articleImage" placeholder="https://...">
  </label>
  </div>
 
  <label>
  <span>Resumo curto (aparece no card da página inicial)</span>
- <textarea id="articleSummary" rows="2" maxlength="180" placeholder="Escreva um resumo curto de 1 a 2 linhas..." required></textarea>
+ <textarea id="articleSummary" rows="2" maxlength="180" placeholder="Escreva um resumo curto de 1 a 2 linhas..."></textarea>
  </label>
 
  <label>
- <span>Conteúdo completo do artigo (aparece ao clicar em "Ler artigo")</span>
- <textarea id="articleBody" rows="8" placeholder="Escreva o artigo completo aqui. Separe os parágrafos com Enter." required></textarea>
+ <span>Conteúdo completo do artigo</span>
+ <textarea id="articleBody" rows="8" placeholder="Escreva o artigo completo aqui. Separe os parágrafos com Enter."></textarea>
  </label>
+ </div>
+
+ <!-- CAMPOS EXCLUSIVOS: GALERIA / TRABALHOS -->
+ <div id="fieldsGallery" hidden>
+ <div class="editor-row">
+ <label>
+ <span>Título do Trabalho</span>
+ <input type="text" id="galleryTitle" placeholder="Ex.: Limpeza Profunda de Sofá Retrátil">
+ </label>
+ <label>
+ <span>Cidade / Local</span>
+ <input type="text" id="galleryLocation" placeholder="Ex.: Mesquita – RJ">
+ </label>
+ </div>
+
+ <div class="editor-row">
+ <label>
+ <span>Categoria do Serviço</span>
+ <select id="galleryCategory">
+ <option value="Estofados">Higienização de Estofados</option>
+ <option value="Automotiva">Higienização Automotiva</option>
+ <option value="Jardinagem">Jardinagem e Podas</option>
+ <option value="Conservação">Conservação e Limpeza</option>
+ </select>
+ </label>
+ <label>
+ <span>URL da Foto do Trabalho</span>
+ <input type="url" id="galleryImage" placeholder="https://...">
+ </label>
+ </div>
+ </div>
+
+ <!-- CAMPOS EXCLUSIVOS: LOJA (MERCADO LIVRE) -->
+ <div id="fieldsStore" hidden>
+ <div class="editor-row">
+ <label>
+ <span>Nome do Produto</span>
+ <input type="text" id="storeTitle" placeholder="Ex.: Extratora / Limpador Multiuso Concentrado">
+ </label>
+ <label>
+ <span>Preço de referência (opcional)</span>
+ <input type="text" id="storePrice" placeholder="Ex.: R$ 59,90 ou Confira no site">
+ </label>
+ <label>
+ <span>Exibir na Loja?</span>
+ <select id="storeActive">
+ <option value="sim">Sim (Visível)</option>
+ <option value="nao">Não (Oculto)</option>
+ </select>
+ </label>
+ </div>
+
+ <div class="editor-row">
+ <label>
+ <span>URL da Foto do Produto</span>
+ <input type="url" id="storeImage" placeholder="https://...">
+ </label>
+ <label>
+ <span>Link de Indicação do Mercado Livre</span>
+ <input type="url" id="storeAffiliateUrl" placeholder="https://mercadolivre.com/sec/...">
+ </label>
+ </div>
+
+ <label>
+ <span>Descrição curta do produto</span>
+ <textarea id="storeDescription" rows="2" maxlength="180" placeholder="Explique brevemente por que você recomenda este produto..."></textarea>
+ </label>
+ </div>
 
  <div class="editor-actions">
- <button type="submit" class="button button-green" id="saveArticleBtn">Publicar Artigo</button>
+ <button type="submit" class="button button-green" id="saveItemBtn">Publicar</button>
  <button type="button" class="button button-light" id="resetEditorBtn">Limpar campos</button>
  <span class="editor-status" id="editorStatus"></span>
  </div>
  </form>
 
  <div class="editor-existing">
- <h3>Artigos cadastrados</h3>
- <div id="editorArticlesList"></div>
+ <h3 id="editorListTitle">Itens cadastrados</h3>
+ <div id="editorItemsList"></div>
  </div>
  </div>
  </section>
