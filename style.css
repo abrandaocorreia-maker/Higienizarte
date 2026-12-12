@@ -791,7 +791,7 @@ h1, h2, h3, p { margin-top: 0; }
   border-color: var(--green);
 }
 
-/* Centralização firme de títulos e textos fora dos cards */
+/* Alinhamento padrão à esquerda em títulos e textos fora dos cards */
 .hero-copy,
 .hero-copy .eyebrow,
 .hero-copy .hero-title,
@@ -803,7 +803,7 @@ h1, h2, h3, p { margin-top: 0; }
 .block-header,
 .footer-middle,
 .editor-header {
-  text-align: center !important;
+  text-align: left !important;
 }
 
 .section-head,
@@ -811,14 +811,14 @@ h1, h2, h3, p { margin-top: 0; }
 .editor-header {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 12px;
 }
 
@@ -826,9 +826,13 @@ h1, h2, h3, p { margin-top: 0; }
 .section > .container > p,
 .tips-section h2,
 .tips-section > .container > p {
-  text-align: center !important;
+  text-align: left !important;
 }
 
+.section-heading {
+  margin-left: 0;
+  margin-right: auto;
+}
 
 /* Faixa única com rolagem lateral e fotos padronizadas: Trabalhos Realizados, Loja, Serviços e Dicas */
 #galleryGrid,
